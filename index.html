@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shodō for Chinese readers</title>
+<meta name="claude:search" content="A guide to what Japanese calligraphy (shodō) means, for people who read Chinese but not Japanese. Pick a phrase to see it on a hanging scroll with readings, character-by-character meaning and how the Japanese sense differs from the Chinese one. Also covers false friends, characters made in Japan, hiragana and their Chinese source characters, and a short quiz. Red, white and black with brush lettering.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141110);--ink:light-dark(#16120f,#f4f0ec);--soft:light-dark(#5b524c,#b9aea6);--line:light-dark(#d9d2cc,#3b3330);--red:light-dark(#c42f1b,#9f2413);--mark:light-dark(#b52a17,#ff8a73);--brush:"Yuji Boku","Yu Mincho","Hiragino Mincho ProN","MS Mincho",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Segoe UI","Zen Kaku Gothic New","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:700;margin-bottom:12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3}
+.zh,[lang^=zh]{font-family:Figtree,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+.lead{max-width:66ch;margin:0 0 28px}
+[lang=ja].b{font-family:var(--brush);font-weight:400;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.red{background:var(--red);color:#fff}
+.black{background:light-dark(#16120f,#050404);color:#f4f0ec}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px clamp(20px,5vw,80px)}
+.hero header p{margin-top:14px;max-width:58ch}
+.wall{grid-column:2;grid-row:1/3;justify-self:center;--w:clamp(190px,25vw,300px);--h:clamp(400px,50vw,580px);padding-top:44px;position:relative}
+.wall svg{position:absolute;top:0;left:50%;translate:-50% 0;width:120px;height:46px}
+.kake{position:relative;width:var(--w);background:#16120f;padding:clamp(34px,4.4vw,56px) clamp(14px,1.8vw,22px) clamp(42px,5vw,66px);box-shadow:16px 16px 0 #0003;background-image:radial-gradient(circle at 50% 50%,#3a302b 0 2px,#0000 2.5px),radial-gradient(circle at 0 0,#3a302b 0 2px,#0000 2.5px);background-size:16px 16px}
+.kake::before,.kake::after{content:"";position:absolute;left:-7px;right:-7px;height:10px;background:#5d3a24;border-radius:2px}
+.kake::before{top:-5px}.kake::after{bottom:-8px;height:16px;left:-14px;right:-14px;background:linear-gradient(90deg,#f4f0ec 14px,#5d3a24 14px calc(100% - 14px),#f4f0ec calc(100% - 14px))}
+.paper{height:var(--h);background:#fff;color:#16120f;display:grid;place-items:center;position:relative}
+#work{writing-mode:vertical-rl;white-space:nowrap;line-height:1!important;font-size:min(calc(var(--h)*.82/var(--n)),calc(var(--w)*.6));animation:ink 1s ease-out}
+@keyframes ink{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.seal{position:absolute;left:10px;bottom:12px;width:28px;height:28px;background:#c42f1b;color:#fff;display:grid;place-items:center;font-size:19px;border-radius:3px}
+#detail{align-self:start}
+#detail h2{margin:0 0 4px}
+.read{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-bottom:14px}
+.parts{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 0;margin:0 0 14px;border-block:1px solid #fff6;list-style:none}
+.parts .b{font-size:32px;display:block}
+.parts small{font-size:14px;display:block;line-height:1.35}
+#detail dl{margin:0;display:grid;gap:12px}
+#detail dt{font-weight:700}#detail dd{margin:0;max-width:62ch}
+.say{display:none;border:1px solid currentColor;background:none;padding:0 14px;font-size:15px}
+.voice .say{display:inline-flex;align-items:center}
+#pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:8px;margin-top:36px}
+#pick button{background:#0000;border:1px solid #fff7;text-align:left;padding:10px 14px;line-height:1.35}
+#pick button:hover{background:#fff2}
+#pick button[aria-pressed=true]{background:#fff;color:#16120f;border-color:#fff}
+#pick .b{font-size:25px;display:block;margin-bottom:3px}
+#pick small{font-size:14px}
+
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:16px 20px 16px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:15px;color:var(--soft);font-weight:500;padding-block:8px}
+#false{table-layout:fixed}
+#false td .b{font-size:clamp(28px,3.6vw,40px);display:block}
+#false small,.sub{color:var(--soft);font-size:15px}
+#false b{display:block;line-height:1.35}
+#false td:nth-child(3) b{color:var(--mark)}
+#false .grp td{padding-top:36px;font-weight:700;font-size:19px}
+
+.made{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:34px 32px}
+.made .b{font-size:84px;display:block}
+.made .eq{font-size:18px;margin:8px 0 4px}
+.made p{font-size:16px}
+
+#say{display:grid;gap:0;margin-bottom:44px}
+#say article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.kana{display:flex;flex-wrap:wrap;gap:6px 4px}
+.kana span{display:grid;justify-items:center;width:clamp(38px,4.8vw,56px)}
+.kana .b{font-size:clamp(32px,4vw,46px)}
+.kana i{font-style:normal;font-size:17px;color:var(--mark)}
+#table{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 6px}
+#table div{display:flex;align-items:baseline;gap:7px}
+#table .b{font-size:32px}#table i{font-style:normal;font-size:18px;color:var(--mark)}
+#table small{font-size:13px;color:var(--soft)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,72px)}
+.two h3{margin-bottom:8px}
+.two td,.two th{padding:9px 12px 9px 0}
+.two td[lang]{font-size:22px}
+.where{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px)}
+.where .b{font-size:34px;display:block;margin-bottom:6px}
+
+#quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:center}
+#q{font-size:clamp(52px,9vw,112px);text-align:center;word-break:keep-all}
+#opts{display:grid;gap:10px}
+#opts button,#next{background:#0000;border:1px solid #fff9;padding:12px 16px;text-align:left}
+#opts button:not(:disabled):hover{background:#fff2}
+#opts button:disabled{color:#fff;cursor:default;opacity:.75}
+#opts .ok{background:#fff!important;color:#16120f!important;border-color:#fff;opacity:1!important;font-weight:700}
+#opts .no{text-decoration:line-through}
+#next{background:#16120f;border-color:#16120f;justify-self:start;padding-inline:22px}
+#fb{min-height:3.2em}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:640px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.wall{grid-column:1;grid-row:auto;--w:210px;--h:380px;margin-bottom:20px}
+#say article,.two,.where,#quiz{grid-template-columns:minmax(0,1fr)}
+#pick{grid-template-columns:repeat(2,minmax(0,1fr))}#pick button{padding:9px 10px}#pick .b{font-size:21px}
+#false thead{display:none}#false tr{display:grid;padding-block:16px;border-bottom:1px solid var(--line);gap:8px}#false td{border:0;padding:0}#false td[data-l]::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft)}#false .grp td{padding-top:18px}
+}
+@media(prefers-reduced-motion:reduce){#work{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="band red" id="phrases">
+  <div class="hero">
+    <header>
+      <h1>What Japanese calligraphy says, if you read Chinese</h1>
+      <p>China calls the art <span lang="zh">書法</span>, the method of writing. Japan calls it <span lang="ja">書道</span>, shodō, the way of writing. You can already recognise most of the characters. This guide covers what they mean once they are on a Japanese wall.</p>
+    </header>
+    <div class="wall">
+      <svg viewBox="0 0 120 46" aria-hidden="true"><circle cx="60" cy="5" r="4" fill="#16120f"/><path d="M8 44 60 6l52 38" fill="none" stroke="#16120f" stroke-width="2"/></svg>
+      <div class="kake"><div class="paper"><div id="work" class="b" lang="ja"></div><span class="seal b" lang="ja" aria-hidden="true">書</span></div></div>
+    </div>
+    <div id="detail" aria-live="polite"></div>
+  </div>
+  <div id="pick" role="group" aria-label="Choose a phrase for the scroll"></div>
+</section>
+
+<section class="band" id="false-friends">
+  <h2>Where your Chinese will mislead you</h2>
+  <p class="lead">Many works use a word that looks familiar and means something else. Chinese forms are shown as traditional / simplified where they differ from the Japanese.</p>
+  <table id="false"><thead><tr><th>Work</th><th>What a Chinese reader sees</th><th>What a Japanese reader sees</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="band black" id="made-in-japan">
+  <h2>Characters invented in Japan</h2>
+  <p class="lead">These are <span lang="ja">国字</span>, kokuji. Most have no everyday use in Chinese, but you can often work them out from their parts.</p>
+  <div class="made" id="made"></div>
+</section>
+
+<section class="band" id="hiragana">
+  <h2>Hiragana are cursive Chinese characters</h2>
+  <p class="lead">The everyday phrases are often brushed in hiragana. Each one began as a whole character in cursive script, borrowed for its sound and not its meaning. The source character is in colour under each letter. Voiced letters such as が share the source of か. The source of つ is debated.</p>
+  <div id="say"></div>
+  <h3 style="margin-bottom:18px">All 46 letters and where they came from</h3>
+  <div id="table"></div>
+</section>
+
+<section class="band black" id="occasions">
+  <h2>Where you will see these works</h2>
+  <div class="where" style="margin-top:24px">
+    <div><span class="b" lang="ja">書き初め</span><h3>Kakizome, the first writing of the year</h3><p>On 2 January people brush a hope for the year, such as <span lang="ja">希望</span> (hope), <span lang="ja">初日の出</span> (first sunrise) or <span lang="ja">初志貫徹</span>. Sheets are traditionally burned in mid-January. If the ash flies high, your writing will improve.</p></div>
+    <div><span class="b" lang="ja">床の間</span><h3>Tokonoma, the alcove</h3><p>In a tea room the scroll is chosen for that one gathering, and guests look at it first. Zen lines such as <span lang="ja">日日是好日</span> and <span lang="ja">喫茶去</span> belong here.</p></div>
+    <div><span class="b" lang="ja">道場</span><h3>Dōjō, the training hall</h3><p>Look for <span lang="ja">無心</span>, <span lang="ja">残心</span>, <span lang="ja">不撓不屈</span> and <span lang="ja">明鏡止水</span>. They describe the state of mind being trained.</p></div>
+    <div><span class="b" lang="ja">今年の漢字</span><h3>Kanji of the year</h3><p>Each December one character voted to sum up the year is brushed, very large, at Kiyomizu-dera temple in Kyoto.</p></div>
+  </div>
+</section>
+
+<section class="band" id="forms">
+  <div class="two">
+    <div>
+      <h2>Three ways to write one character</h2>
+      <p class="lead">Japan simplified its characters separately in the 1940s, so modern Japanese forms sit between traditional and simplified. Calligraphers often go back to the traditional form.</p>
+      <table><thead><tr><th>Japanese</th><th>Traditional</th><th>Simplified</th><th>Meaning</th></tr></thead><tbody id="shin"></tbody></table>
+    </div>
+    <div>
+      <h2>Same scripts, one addition</h2>
+      <p class="lead">Japan inherited the Chinese scripts and the same models, above all Wang Xizhi. Works read top to bottom and right to left, and end with a signature and red seal, as in Chinese.</p>
+      <table><thead><tr><th>Script</th><th>Japanese name</th><th>In use</th></tr></thead><tbody id="scripts"></tbody></table>
+      <h3 style="margin-top:28px">One character, two kinds of reading</h3>
+      <p>Four-character phrases normally use the <b>on</b> reading, borrowed from old Chinese: <span lang="ja">心</span> is <i>shin</i> in <span lang="ja">以心伝心</span>. A character standing alone usually takes the <b>kun</b> reading, the native Japanese word: <span lang="ja">心</span> on its own is <i>kokoro</i>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="test">
+  <h2>What does it mean in Japan?</h2>
+  <p class="lead">One of the answers is always what the characters suggest in Chinese.</p>
+  <div id="quiz">
+    <div id="q" class="b" lang="ja"></div>
+    <div><div id="opts"></div><p id="fb" aria-live="polite" style="margin:14px 0"></p><button id="next" type="button">Next word</button></div>
+  </div>
+</section>
+<footer class="band" style="padding-block:24px"><p>Readings are in Hepburn romanisation: ō and ū are long vowels. Origins of old phrases are given as they are usually told, and some are debated.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ja=(t,c='b')=>`<span class="${c}" lang="ja">${t}</span>`;
+const say=k=>`<button type="button" class="say" data-say="${k}" aria-label="Listen to ${k}">Listen</button>`;
+
+// phrase, kana, per-character reading, Chinese form, meaning, per-character gloss, Chinese view, Japanese view
+const W=[
+['一期一会','いちごいちえ','ichi go ichi e','一期一會 / 一期一会','One meeting in a lifetime','one|lifetime|one|meeting','In modern Chinese 一期 looks like “phase one”. Here it is the Buddhist 一期, a whole life from birth to death.','This exact gathering will never happen again, so give it everything. The idea is usually traced to the tea circle of Sen no Rikyū in the 1500s, and Ii Naosuke made the phrase famous in the 1800s.'],
+['日日是好日','にちにちこれこうにち','nichi nichi kore kō nichi','日日是好日','Every day is a good day','day|day|is|good|day','You can read this one directly. It is a Chan saying of Yunmen, 云门文偃, from the Blue Cliff Record.','In a tea room it is not cheerful advice. Rain, loss and sunshine are each accepted as the day they are. It is also read hibi kore kōjitsu.'],
+['喫茶去','きっさこ','kis sa ko','喫茶去 / 吃茶去','Have some tea','take|tea|go','Zhaozhou, 赵州, gave this same reply to every visitor. In Chinese 去 sends the person off: go and drink your tea.','Tea hosts usually take it as a welcome: have a cup, whoever you are. The Zen puzzle is still underneath.'],
+['和敬清寂','わけいせいじゃく','wa kei sei jaku','和敬清寂','Harmony, respect, purity, stillness','harmony|respect|purity|stillness','All four characters mean roughly what you expect, except that 寂 is not loneliness.','The four principles of the tea ceremony, traditionally credited to Sen no Rikyū. 寂 is the calm that arrives once the other three are in place.'],
+['本来無一物','ほんらいむいちもつ','hon rai mu ichi motsu','本來無一物 / 本来无一物','Originally, not one thing','origin|since|no|one|thing','Huineng’s line from the Platform Sutra, followed by 何处惹尘埃.','With nothing to own there is nothing to lose. Zen priests also brush just the last three characters, 無一物.'],
+['行雲流水','こううんりゅうすい','kō un ryū sui','行雲流水 / 行云流水','Drifting cloud, flowing water','moving|cloud|flowing|water','In Chinese this usually praises writing or performance that flows naturally.','In Japan it more often describes a way to live, moving on without clinging. Zen monks in training are called 雲水, unsui.'],
+['明鏡止水','めいきょうしすい','mei kyō shi sui','明鏡止水 / 明镜止水','A clear mirror, still water','clear|mirror|still|water','The images come from the Zhuangzi. Everyday Chinese prefers 心如止水, which can sound numb.','A mind with nothing disturbing it. It is entirely positive, and a natural choice for martial arts halls.'],
+['七転八起','しちてんはっき','shichi ten hak ki','七轉八起 / 七转八起','Fall seven times, rise eight','seven|tumble|eight|rise','転 is 转, but here it means to tumble, not to turn. The nearest Chinese idiom is 百折不挠.','Also said nanakorobi yaoki. It goes with the Daruma doll, which rights itself whenever it is knocked over.'],
+['不撓不屈','ふとうふくつ','fu tō fu kutsu','不撓不屈 / 不挠不屈','Never bending, never yielding','not|bend|not|yield','This is 不屈不挠 with its halves swapped. Several idioms differ between the two languages only in their order.','A vow of persistence, common in sport. The wrestler Takanohana quoted it when he was promoted to ōzeki in 1993.'],
+['風林火山','ふうりんかざん','fū rin ka zan','風林火山 / 风林火山','Wind, forest, fire, mountain','wind|forest|fire|mountain','You will recognise Sunzi: 其疾如风，其徐如林，侵掠如火，不动如山.','The warlord Takeda Shingen flew these lines on his banner, so in Japan they bring Shingen to mind before Sunzi.'],
+['以心伝心','いしんでんしん','i shin den shin','以心傳心 / 以心传心','Heart to heart, without words','by|heart|pass on|heart','A Chan phrase for teaching passed on outside scripture. Modern Chinese would say 心有灵犀.','Now everyday Japanese for two people who understand each other without speaking.'],
+['温故知新','おんこちしん','on ko chi shin','溫故知新 / 温故知新','Study the old to know the new','revisit|old|know|new','Confucius, Analects 2.11: 温故而知新. The meaning has not changed.','It also describes how calligraphy is learned, by copying classical models. This is 臨書, rinsho, the Chinese 临帖.'],
+['花鳥風月','かちょうふうげつ','ka chō fū getsu','花鳥風月 / 花鸟风月','Flowers, birds, wind, moon','flower|bird|wind|moon','Close to 风花雪月, but without its hint of romance or empty sentiment.','The beauties of nature as the subject of poetry and painting, and the pleasure of noticing them.'],
+['初志貫徹','しょしかんてつ','sho shi kan tetsu','初志貫徹 / 初志贯彻','See your first resolve through','first|resolve|pierce|through','This, not 初心, is the closest Japanese phrase to 不忘初心.','You set a goal, so finish it. A regular choice for the first calligraphy of the year.']];
+
+// work, kana, romaji, Chinese form, Chinese short, Chinese note, Japanese short, Japanese note
+const F=[
+['大丈夫','だいじょうぶ','daijōbu','','A man of true character','The sense in Mencius.','It’s all right','Everyday reassurance, brushed as a word of comfort.'],
+['絆','きずな','kizuna','絆 / 绊','To trip, to hobble','As in 绊倒.','The bond between people','It began as the rope that tethers an animal. It was kanji of the year in 2011, after the Tōhoku earthquake.'],
+['勉強','べんきょう','benkyō','勉強 / 勉强','Reluctant, barely enough','','Study','From the older sense of pushing yourself to do something hard.'],
+['我慢','がまん','gaman','','“I am slow”, or conceit','Conceit is the Buddhist sense, rare in modern Chinese.','Patient endurance','Bearing hardship without complaint.'],
+['人間','にんげん','ningen','人間 / 人间','The human world','','A human being','One person, not the world people live in.'],
+['無心','むしん','mushin','無心 / 无心','Unintentional, or not in the mood','','A mind free of attachment','The Zen and martial arts ideal of acting without self-consciousness.'],
+['一生懸命','いっしょうけんめい','isshōkenmei','一生懸命 / 一生悬命','A life hanging by a thread','Not a Chinese phrase, but it recalls 命悬一线.','With everything you have','Originally 一所懸命: warriors staking their lives on the one piece of land they held.'],
+['面白い','おもしろい','omoshiroi','','A pale face','','Interesting, delightful','Traditionally explained as the scene before you turning bright.'],
+['大切','たいせつ','taisetsu','','A big cut','Not a word in modern Chinese.','Precious','Something or someone to be treated with care.'],
+['元気','げんき','genki','元氣 / 元气','Vital energy','Something you possess, as in 伤元气.','Lively and well','A state you are in. お元気ですか asks how you are.'],
+['侘び寂び','わびさび','wabi-sabi','侘 · 寂','Dejected and lonely','侘 survives mainly in the literary 侘傺.','Beauty in the plain, worn and imperfect','The taste behind rough tea bowls and weathered wood.'],
+['残心','ざんしん','zanshin','殘心 / 残心','A damaged heart','残 suggests something broken or left over.','Awareness that stays after the act','The archer holds the posture after the arrow has gone.'],
+['初心','しょしん','shoshin','','Original intention','As in 不忘初心.','The beginner’s state','In 1424 the actor Zeami wrote 初心忘るべからず: never forget how unskilled you once were. Many people now also use it in the Chinese sense.'],
+['凛','りん','rin','凜 / 凛','Bitterly cold, stern','','Poised and dignified','The crispness of cold air, turned into praise for a person.'],
+['間','ま','ma','間 / 间','Between, a room','','The meaningful pause','The silence between notes, or the blank paper around a stroke.'],
+['粋','いき','iki','粹','Pure, the essence','','Understated chic','The style of Edo townspeople, who knew when to hold back.'],
+['和','わ','wa','','Harmony, with','','Harmony, and Japan itself','和食, 和紙 and 和服 are Japanese food, paper and clothing.'],
+['忍','にん · しのぶ','nin, shinobu','','To endure','','To endure, and to stay hidden','The same character gives 忍者, ninja.'],
+['縁','えん','en','緣 / 缘','Fated connection','','Fated connection','Five yen, 五円, sounds like ご縁, so people offer a five yen coin at shrines.'],
+['福','ふく','fuku','','Good fortune, often hung upside down','倒 sounds like 到, “arrives”.','Good fortune, kept upright','The upside-down pun does not work in Japanese.'],
+['夢','ゆめ','yume','夢 / 梦','A dream','','A dream, and how brief life is','The story goes that the Zen priest Takuan, asked for a last verse on his deathbed, brushed only this. Today it is mostly a hopeful word.']];
+
+const M=[
+['凪','なぎ','nagi','風 + 止','wind stops','Calm sea'],
+['凩','こがらし','kogarashi','風 + 木','wind, tree','The cold wind that strips the trees in late autumn and early winter'],
+['峠','とうげ','tōge','山 + 上 + 下','mountain, up, down','A mountain pass, and so the critical peak of an illness or struggle'],
+['躾','しつけ','shitsuke','身 + 美','body, beautiful','Good manners taught to a child'],
+['榊','さかき','sakaki','木 + 神','tree, god','The evergreen offered at Shinto shrines'],
+['辻','つじ','tsuji','辶 + 十','road, cross','A crossroads'],
+['畑','はたけ','hatake','火 + 田','fire, field','A dry field, once cleared by burning'],
+['鰯','いわし','iwashi','魚 + 弱','fish, weak','A sardine, thought of as a weak fish']];
+
+const K='あ安a い以i う宇u え衣e お於o か加ka き幾ki く久ku け計ke こ己ko さ左sa し之shi す寸su せ世se そ曽so た太ta ち知chi つ川tsu て天te と止to な奈na に仁ni ぬ奴nu ね祢ne の乃no は波ha ひ比hi ふ不fu へ部he ほ保ho ま末ma み美mi む武mu め女me も毛mo や也ya ゆ由yu よ与yo ら良ra り利ri る留ru れ礼re ろ呂ro わ和wa を遠o ん无n'.split(' ').map(s=>[s[0],s[1],s.slice(2)]);
+const src=Object.fromEntries(K),small={'ゃ':'や','ゅ':'ゆ','ょ':'よ','っ':'つ'};
+const from=c=>src[small[c]||c.normalize('NFD')[0]]||'';
+
+const G=[
+['ありがとう','arigatō','有り難い','Thank you','Literally “hard to exist”, so rare and precious. In Chinese 有难 looks like trouble.'],
+['おはよう','ohayō','お早い','Good morning','“It is early”, with the same 早 as 早上好.'],
+['こんにちは','konnichiwa','今日は','Hello','“As for today…”, a sentence left unfinished. The last letter is read wa.'],
+['いただきます','itadakimasu','頂く','Said before eating','“I humbly receive.” 頂 is the top of the head, where a gift was raised in respect.'],
+['ごちそうさま','gochisōsama','御馳走様','Said after eating','馳走 is running about: thanks for the trouble taken over the meal.'],
+['おめでとう','omedetō','目出度い','Congratulations','These kanji were matched to the sound. The root is an old verb meaning to love or admire.'],
+['おかげさまで','okagesamade','御蔭様で','Thanks to you','蔭 is shade: doing well under the shelter of others, and of gods and buddhas.'],
+['もったいない','mottainai','勿体無い','Too good to waste','Regret at not using something as it deserves.'],
+['さようなら','sayōnara','左様なら','Goodbye','“If that is how it is…” 左様 means “like that” and has nothing to do with left.']];
+
+$('pick').innerHTML=W.map((w,i)=>`<button type="button" data-w="${i}">${ja(w[0])}<small>${w[4]}</small></button>`).join('');
+const row=f=>`<tr><td>${ja(f[0])}${f[2]}<br><small lang="ja">${f[1]}</small><br>${say(f[1].split(' ')[0])}</td><td class="zh" data-l="In Chinese"><b>${f[4]}</b><small>${f[3]?`<span lang="zh">${f[3]}</span>. `:''}${f[5]}</small></td><td data-l="In Japan"><b>${f[6]}</b>${f[7]}</td></tr>`;
+$('false').tBodies[0].innerHTML='<tr class="grp"><td colspan="3">The meaning changes completely</td></tr>'+F.slice(0,12).map(row).join('')+'<tr class="grp"><td colspan="3">Same root, different emphasis</td></tr>'+F.slice(12).map(row).join('');
+$('made').innerHTML=M.map(m=>`<div>${ja(m[0])}<p class="eq"><span lang="ja">${m[3]}</span> (${m[4]})</p><h3>${m[5]}</h3><p>${m[2]} · <span lang="ja">${m[1]}</span></p></div>`).join('');
+$('say').innerHTML=G.map(g=>`<article><div><div class="kana">${[...g[0]].map(c=>`<span>${ja(c)}<i lang="ja">${from(c)}</i></span>`).join('')}</div></div><div><h3>${g[3]}</h3><p class="sub">${g[1]} · from <span lang="ja">${g[2]}</span></p><p>${g[4]}</p>${say(g[0])}</div></article>`).join('');
+$('table').innerHTML=K.map(k=>`<div>${ja(k[0])}<i lang="ja">${k[1]}</i><small>${k[2]}</small></div>`).join('');
+$('shin').innerHTML=['気 氣 气 spirit','会 會 会 meet','伝 傳 传 pass on','楽 樂 乐 joy','竜 龍 龙 dragon','桜 櫻 樱 cherry','円 圓 圆 circle, yen','歩 步 步 walk'].map(s=>{const[a,b,c,...d]=s.split(' ');return`<tr><td lang="ja">${a}</td><td lang="zh-Hant">${b}</td><td lang="zh-Hans">${c}</td><td>${d.join(' ')}</td></tr>`}).join('');
+$('scripts').innerHTML=[['楷書','kaisho','Where beginners start'],['行書','gyōsho','Everyday brushwork'],['草書','sōsho','Zen scrolls, poetry'],['隷書','reisho','Signs, titles'],['篆書','tensho','Name seals'],['仮名','kana','Japanese poems, in thin linked lines']].map(s=>`<tr><td lang="ja">${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`).join('');
+
+const S={w:0,o:[],n:0,s:0,a:null};
+const show=i=>{S.w=i;const w=W[i],c=[...w[0]],r=w[2].split(' '),g=w[5].split('|'),e=$('work');
+ e.style.setProperty('--n',c.length);e.textContent=w[0];e.style.animation='none';e.offsetWidth;e.style.animation='';
+ $('detail').innerHTML=`<h2>${w[4]}</h2><div class="read"><span>${w[2].replace(/ /g,i==0||i==1?' ':'')}</span><span lang="ja">${w[1]}</span>${say(w[1])}</div><ul class="parts">${c.map((x,j)=>`<li>${ja(x)}<small>${r[j]}<br>${g[j]}</small></li>`).join('')}</ul><dl><div><dt>Coming from Chinese</dt><dd class="zh">${w[6]} <span lang="zh">(${w[3]})</span></dd></div><div><dt>In Japan</dt><dd>${w[7]}</dd></div></dl>`;
+ document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==i))};
+$('pick').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;show(+b.dataset.w);
+ const r=document.querySelector('.wall').getBoundingClientRect();if(r.top<-60)document.querySelector('.wall').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const QN=14;
+const deal=()=>{S.o=mix([...Array(QN).keys()]).map(i=>{let x;do x=Math.random()*QN|0;while(x===i);return{i,x,m:mix([0,1,2])}});S.n=S.s=0;S.a=null};
+const quiz=()=>{const end=S.n>=S.o.length;$('next').textContent=end?'Start again':S.n===S.o.length-1?'See score':'Next word';
+ if(end){$('q').textContent='完';$('opts').innerHTML='';$('fb').textContent=`You got ${S.s} of ${S.o.length}.`;$('next').hidden=false;return}
+ const{i,x,m}=S.o[S.n],f=F[i],t=[f[6],f[4],F[x][6]];
+ $('q').textContent=f[0];$('opts').innerHTML=m.map(k=>`<button type="button" data-k="${k}" ${S.a!==null?'disabled':''} class="${S.a===null?'':k===0?'ok':k===S.a?'no':''}">${t[k]}</button>`).join('');
+ $('fb').textContent=S.a===null?`Word ${S.n+1} of ${S.o.length}`:(S.a===0?'Right. ':S.a===1?'That is the Chinese reading. ':'Not this one. ')+`${f[2]}: ${f[7]}`;
+ $('next').hidden=S.a===null};
+$('opts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||S.a!==null)return;S.a=+b.dataset.k;if(S.a===0)S.s++;quiz();$('next').focus({preventScroll:true})};
+$('next').onclick=()=>{if(S.n>=S.o.length)deal();else{S.n++;S.a=null}quiz()};
+
+const syn=self.speechSynthesis;let v;
+const voices=()=>{v=syn.getVoices().find(x=>/^ja/i.test(x.lang));document.body.classList.toggle('voice',!!v)};
+if(syn){voices();syn.addEventListener?.('voiceschanged',voices)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b||!v)return;const u=new SpeechSynthesisUtterance(b.dataset.say);u.voice=v;u.lang='ja-JP';u.rate=.85;syn.cancel();syn.speak(u)});
+
+const start=d=>{if(d?.o?.length)Object.assign(S,d);else deal();show(S.w);quiz()};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
